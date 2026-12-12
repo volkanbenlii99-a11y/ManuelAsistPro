@@ -26,7 +26,9 @@ jobs:
       - name: Web klasörünü hazırla
         run: |
           mkdir -p www
-          cp ManuelAsistan.html www/index.html
+          HTML_FILE=$(ls -1 *.html | head -n 1)
+          echo "Bulunan dosya: $HTML_FILE"
+          cp "$HTML_FILE" www/index.html
 
       - name: Capacitor ve Native llama.cpp kur
         run: |
